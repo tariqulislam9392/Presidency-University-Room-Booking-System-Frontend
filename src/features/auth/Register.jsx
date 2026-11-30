@@ -40,6 +40,21 @@ function Register() {
   const passwordMatches = confirmPassword.length > 0 && password === confirmPassword
   const passwordsDoNotMatch =
     confirmPassword.length > 0 && password !== confirmPassword
+  const passwordLength = Array.from(password).length
+  const passwordRequirements = [
+    { label: 'At least 8 characters', satisfied: passwordLength >= 8 },
+    { label: 'No more than 128 characters', satisfied: passwordLength <= 128 },
+    { label: 'At least one uppercase letter (A–Z)', satisfied: /[A-Z]/.test(password) },
+    { label: 'At least one lowercase letter (a–z)', satisfied: /[a-z]/.test(password) },
+    { label: 'At least one number (0–9)', satisfied: /[0-9]/.test(password) },
+    {
+      label: 'At least one special character (e.g. !@#$%^&*)',
+      satisfied: /[^A-Za-z0-9]/.test(password),
+    },
+  ]
+  const passwordIsValid = passwordRequirements.every(
+    (requirement) => requirement.satisfied,
+  )
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -55,8 +70,8 @@ function Register() {
       return
     }
 
-    if (password.length < 8 || password.length > 128) {
-      setErrorMessage('Your password must be between 8 and 128 characters.')
+    if (!passwordIsValid) {
+      setErrorMessage('Please meet all password requirements.')
       return
     }
 
@@ -189,8 +204,6 @@ function Register() {
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="new-password"
                 required
-                minLength={8}
-                maxLength={128}
                 value={password}
                 onChange={(event) => {
                   setPassword(event.target.value)
@@ -214,23 +227,21 @@ function Register() {
               className="auth-password-hint mt-2 space-y-1 text-xs text-slate-500"
               aria-live="polite"
             >
-              <p>Password requirements: 8–128 characters.</p>
-              <p className="flex items-center gap-1.5">
-                {password.length >= 8 ? (
-                  <Check size={14} aria-hidden="true" className="text-emerald-500" />
-                ) : (
-                  <Circle size={12} aria-hidden="true" />
-                )}
-                At least 8 characters
-              </p>
-              <p className="flex items-center gap-1.5">
-                {password.length <= 128 ? (
-                  <Check size={14} aria-hidden="true" className="text-emerald-500" />
-                ) : (
-                  <Circle size={12} aria-hidden="true" />
-                )}
-                No more than 128 characters
-              </p>
+              <p>Password requirements:</p>
+              {passwordRequirements.map(({ label, satisfied }) => (
+                <p key={label} className="flex items-center gap-1.5">
+                  {satisfied ? (
+                    <Check
+                      size={14}
+                      aria-hidden="true"
+                      className="text-emerald-500"
+                    />
+                  ) : (
+                    <Circle size={12} aria-hidden="true" />
+                  )}
+                  {label}
+                </p>
+              ))}
             </div>
           </div>
 
@@ -247,7 +258,6 @@ function Register() {
               type="password"
               autoComplete="new-password"
               required
-              maxLength={128}
               value={confirmPassword}
               onChange={(event) => {
                 setConfirmPassword(event.target.value)
@@ -279,7 +289,7 @@ function Register() {
 
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || !passwordIsValid || !passwordMatches}
             className="auth-submit mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-800 px-4 py-3.5 text-sm font-semibold text-white shadow-sm shadow-blue-900/15 transition hover:bg-blue-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/25 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {isSubmitting ? (
