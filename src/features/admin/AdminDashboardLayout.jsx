@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  UsersRound,
   UserRound,
   X,
 } from 'lucide-react'
@@ -18,6 +19,7 @@ const navigationItems = [
   { label: 'Dashboard', to: '/admin', icon: LayoutDashboard, end: true },
   { label: 'Manage Rooms', to: '/admin/rooms', icon: DoorOpen },
   { label: 'Manage Bookings', to: '/admin/bookings', icon: CalendarDays },
+  { label: 'Manage Users', to: '/admin/users', icon: UsersRound },
   { label: 'Profile', to: '/admin/profile', icon: UserRound },
 ]
 

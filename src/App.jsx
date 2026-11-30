@@ -15,6 +15,7 @@ import AdminDashboardHome from './features/admin/AdminDashboardHome.jsx'
 import AdminDashboardLayout from './features/admin/AdminDashboardLayout.jsx'
 import ManageBookings from './features/admin/ManageBookings.jsx'
 import ManageRooms from './features/admin/ManageRooms.jsx'
+import ManageUsers from './features/admin/ManageUsers.jsx'
 import BookingPage from './features/bookings/BookingPage.jsx'
 import MyBookings from './features/bookings/MyBookings.jsx'
 import ProfilePage from './features/profile/ProfilePage.jsx'
@@ -152,6 +153,7 @@ function App() {
                 <ManageBookings />
               }
             />
+            <Route path="users" element={<ManageUsers />} />
             <Route path="profile" element={<ProfilePage />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />
           </Route>
