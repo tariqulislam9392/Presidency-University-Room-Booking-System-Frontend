@@ -2,6 +2,8 @@ import { useRef, useState } from 'react'
 import {
   ArrowRight,
   CheckCircle2,
+  Check,
+  Circle,
   Eye,
   EyeOff,
   LoaderCircle,
@@ -29,11 +31,15 @@ function Register() {
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const [isRegistered, setIsRegistered] = useState(false)
   const submitInFlight = useRef(false)
+  const passwordMatches = confirmPassword.length > 0 && password === confirmPassword
+  const passwordsDoNotMatch =
+    confirmPassword.length > 0 && password !== confirmPassword
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -51,6 +57,11 @@ function Register() {
 
     if (password.length < 8 || password.length > 128) {
       setErrorMessage('Your password must be between 8 and 128 characters.')
+      return
+    }
+
+    if (password !== confirmPassword) {
+      setErrorMessage('Your passwords do not match.')
       return
     }
 
@@ -198,9 +209,72 @@ function Register() {
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
-            <p className="auth-password-hint mt-2 text-xs text-slate-500">
-              Use 8 to 128 characters.
-            </p>
+            <div
+              id="register-password-hint"
+              className="auth-password-hint mt-2 space-y-1 text-xs text-slate-500"
+              aria-live="polite"
+            >
+              <p>Password requirements: 8–128 characters.</p>
+              <p className="flex items-center gap-1.5">
+                {password.length >= 8 ? (
+                  <Check size={14} aria-hidden="true" className="text-emerald-500" />
+                ) : (
+                  <Circle size={12} aria-hidden="true" />
+                )}
+                At least 8 characters
+              </p>
+              <p className="flex items-center gap-1.5">
+                {password.length <= 128 ? (
+                  <Check size={14} aria-hidden="true" className="text-emerald-500" />
+                ) : (
+                  <Circle size={12} aria-hidden="true" />
+                )}
+                No more than 128 characters
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="register-confirm-password"
+              className="auth-label mb-2 block text-sm font-medium text-slate-700"
+            >
+              Confirm password
+            </label>
+            <input
+              id="register-confirm-password"
+              name="confirm_password"
+              type="password"
+              autoComplete="new-password"
+              required
+              maxLength={128}
+              value={confirmPassword}
+              onChange={(event) => {
+                setConfirmPassword(event.target.value)
+                setErrorMessage('')
+              }}
+              aria-invalid={passwordsDoNotMatch}
+              aria-describedby={
+                passwordsDoNotMatch ? 'register-confirm-password-hint' : undefined
+              }
+              placeholder="Re-enter your password"
+              className="auth-input w-full rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
+            />
+            {passwordsDoNotMatch && (
+              <p
+                id="register-confirm-password-hint"
+                role="status"
+                className="auth-password-hint mt-2 text-xs text-red-400"
+              >
+                Passwords do not match.
+              </p>
+            )}
+            {passwordMatches && (
+              <p className="auth-password-hint mt-2 flex items-center gap-1.5 text-xs text-emerald-500">
+                <Check size={14} aria-hidden="true" />
+                Passwords match.
+              </p>
+            )}
           </div>
 
           <button
