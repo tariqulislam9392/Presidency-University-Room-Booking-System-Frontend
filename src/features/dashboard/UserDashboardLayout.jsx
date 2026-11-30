@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import {
   Building2,
   BookOpen,
@@ -12,6 +12,8 @@ import {
 } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext.jsx'
+
+const ChatbotWidget = lazy(() => import('../chatbot/ChatbotWidget.jsx'))
 
 const navigationItems = [
   {
@@ -211,6 +213,9 @@ function UserDashboardLayout() {
           <Outlet />
         </main>
       </div>
+      <Suspense fallback={null}>
+        <ChatbotWidget />
+      </Suspense>
     </div>
   )
 }
