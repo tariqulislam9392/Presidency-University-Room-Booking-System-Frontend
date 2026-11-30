@@ -2,6 +2,8 @@
 
 A responsive React single-page application for booking and administering university rooms. Users can discover room availability and submit booking requests; administrators can manage rooms, images, and booking decisions.
 
+Backend repository: [Presidency University Room Booking System](https://github.com/tariqulislam9392/Presidency_University_Room_Booking_System)
+
 ## Features
 
 - Separate user and administrator dashboards with role-based frontend routes.
@@ -36,7 +38,7 @@ From the `Frontend` directory:
 npm ci
 ```
 
-Create a `.env` file in this directory with the backend base URL:
+Copy `.env.example` to `.env` and set the backend base URL:
 
 ```env
 VITE_API_BASE_URL=https://your-backend.example.com
