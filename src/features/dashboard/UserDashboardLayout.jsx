@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   Building2,
+  BookOpen,
   CalendarDays,
   DoorOpen,
   LayoutDashboard,
@@ -21,6 +22,7 @@ const navigationItems = [
   },
   { label: 'Browse Rooms', to: '/user/rooms', icon: DoorOpen },
   { label: 'My Bookings', to: '/user/bookings', icon: CalendarDays },
+  { label: 'User Guide', to: '/user/guide', icon: BookOpen },
   { label: 'My Profile', to: '/user/profile', icon: UserRound },
 ]
 
@@ -86,7 +88,7 @@ function UserDashboardLayout() {
 
       <aside
         aria-label="Main navigation"
-        className={`fixed inset-y-0 left-0 z-50 w-[272px] flex-col bg-[#0b1d35] text-white transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-68 flex-col bg-[#0b1d35] text-white transition-transform duration-300 lg:translate-x-0 ${
           isMobileNavOpen
             ? 'flex translate-x-0'
             : 'hidden -translate-x-full'
@@ -95,7 +97,7 @@ function UserDashboardLayout() {
         <Link
           to="/user/dashboard"
           onClick={() => setIsMobileNavOpen(false)}
-          className="flex h-[76px] items-center gap-3 border-b border-white/10 px-6 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-300"
+          className="flex h-19 items-center gap-3 border-b border-white/10 px-6 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-300"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-blue-100">
             <Building2 size={21} />
@@ -163,8 +165,8 @@ function UserDashboardLayout() {
         </div>
       </aside>
 
-      <div className="min-h-screen lg:pl-[272px]">
-        <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-8">
+      <div className="min-h-screen lg:pl-68">
+        <header className="sticky top-0 z-30 flex h-19 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -205,7 +207,7 @@ function UserDashboardLayout() {
           </Link>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-360 p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>

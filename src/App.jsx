@@ -10,6 +10,7 @@ import Login from './features/auth/Login.jsx'
 import Register from './features/auth/Register.jsx'
 import DashboardHome from './features/dashboard/DashboardHome.jsx'
 import UserDashboardLayout from './features/dashboard/UserDashboardLayout.jsx'
+import UserGuide from './features/dashboard/UserGuide.jsx'
 import AdminDashboardHome from './features/admin/AdminDashboardHome.jsx'
 import AdminDashboardLayout from './features/admin/AdminDashboardLayout.jsx'
 import ManageBookings from './features/admin/ManageBookings.jsx'
@@ -159,6 +160,7 @@ function App() {
           <Route element={<UserDashboardLayout />}>
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<DashboardHome />} />
+            <Route path="guide" element={<UserGuide />} />
             <Route
               path="rooms"
               element={<RoomList />}
