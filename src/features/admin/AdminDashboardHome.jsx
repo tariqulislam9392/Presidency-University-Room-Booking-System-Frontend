@@ -316,11 +316,11 @@ function AdminDashboardHome() {
             className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
           >
             <MetricCard
-              label="Total rooms"
+              label="Available rooms"
               value={rooms.length}
               icon={Building2}
               tone="blue"
-              detail="Available rooms returned by the public listing"
+              detail="Rooms currently returned by the public listing"
             />
             <MetricCard
               label="Total bookings"

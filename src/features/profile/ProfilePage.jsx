@@ -25,17 +25,6 @@ import {
 const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp']
 const maxImageSize = 5 * 1024 * 1024
 
-const passwordRequirements = [
-  { label: '8 to 128 characters', test: (value) => value.length >= 8 && value.length <= 128 },
-  { label: 'One uppercase letter', test: (value) => /[A-Z]/.test(value) },
-  { label: 'One lowercase letter', test: (value) => /[a-z]/.test(value) },
-  { label: 'One number', test: (value) => /[0-9]/.test(value) },
-  {
-    label: 'One special character',
-    test: (value) => /[^A-Za-z0-9]/.test(value),
-  },
-]
-
 function getErrorMessage(error, fallback) {
   const detail = error.response?.data?.detail
 
@@ -498,20 +487,8 @@ function PasswordForm() {
       return
     }
 
-    if (currentPassword === newPassword) {
-      setMessage('Your new password must be different from your current password.')
-      setMessageType('error')
-      return
-    }
-
-    const unmetRequirements = passwordRequirements
-      .filter((requirement) => !requirement.test(newPassword))
-      .map((requirement) => requirement.label)
-
-    if (unmetRequirements.length > 0) {
-      setMessage(
-        `New password must meet these requirements: ${unmetRequirements.join(', ')}.`,
-      )
+    if (newPassword.length < 8 || newPassword.length > 128) {
+      setMessage('New password must be between 8 and 128 characters.')
       setMessageType('error')
       return
     }
@@ -597,20 +574,9 @@ function PasswordForm() {
             }}
             className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
           />
-          <ul className="mt-3 grid gap-1.5 text-xs text-slate-500 sm:grid-cols-2">
-            {passwordRequirements.map((requirement) => {
-              const isMet = requirement.test(newPassword)
-              return (
-                <li
-                  key={requirement.label}
-                  className={isMet ? 'font-medium text-emerald-700' : ''}
-                >
-                  <span aria-hidden="true">{isMet ? '✓ ' : '• '}</span>
-                  {requirement.label}
-                </li>
-              )
-            })}
-          </ul>
+          <p className="mt-2 text-xs text-slate-500">
+            Use 8 to 128 characters.
+          </p>
         </div>
 
         {message && <FormMessage message={message} type={messageType} />}

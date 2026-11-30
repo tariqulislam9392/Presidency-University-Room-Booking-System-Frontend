@@ -4,9 +4,6 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
-  LockKeyhole,
-  Mail,
-  UserRound,
   LoaderCircle,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -77,14 +74,13 @@ function Register() {
 
   return (
     <AuthLayout
-      eyebrow="Join the campus community"
-      title="Create your account"
+      title="Create an account"
       description="Register with your university email to get started."
     >
       {isRegistered ? (
         <div
           role="status"
-          className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5"
+          className="auth-alert-success rounded-2xl border border-emerald-200 bg-emerald-50 p-5"
         >
           <div className="flex items-start gap-3">
             <CheckCircle2
@@ -92,7 +88,7 @@ function Register() {
               className="mt-0.5 shrink-0 text-emerald-600"
             />
             <div>
-              <h3 className="text-sm font-semibold text-emerald-950">
+              <h3 className="text-sm font-semibold text-emerald-100">
                 Your account is ready
               </h3>
               <p className="mt-1 text-sm leading-6 text-emerald-800">
@@ -103,7 +99,7 @@ function Register() {
           </div>
           <Link
             to="/login"
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-800 px-4 py-3 text-sm font-semibold text-white outline-none transition hover:bg-blue-900 focus-visible:ring-4 focus-visible:ring-blue-500/25"
+            className="auth-submit mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-800 px-4 py-3 text-sm font-semibold text-white outline-none transition hover:bg-blue-900 focus-visible:ring-4 focus-visible:ring-blue-500/25"
           >
             Go to sign in
             <ArrowRight size={17} />
@@ -114,7 +110,7 @@ function Register() {
           {errorMessage && (
             <div
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700"
+              className="auth-alert auth-alert-error rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700"
             >
               {errorMessage}
             </div>
@@ -123,78 +119,59 @@ function Register() {
           <div>
             <label
               htmlFor="register-name"
-              className="mb-2 block text-sm font-medium text-slate-700"
+              className="auth-label mb-2 block text-sm font-medium text-slate-700"
             >
               Full name
             </label>
-            <div className="relative">
-              <UserRound
-                aria-hidden="true"
-                size={18}
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-              />
-              <input
-                id="register-name"
-                name="full_name"
-                type="text"
-                autoComplete="name"
-                required
-                minLength={2}
-                maxLength={100}
-                value={fullName}
-                onChange={(event) => {
-                  setFullName(event.target.value)
-                  setErrorMessage('')
-                }}
-                placeholder="Your full name"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-11 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
-              />
-            </div>
+            <input
+              id="register-name"
+              name="full_name"
+              type="text"
+              autoComplete="name"
+              required
+              minLength={2}
+              maxLength={100}
+              value={fullName}
+              onChange={(event) => {
+                setFullName(event.target.value)
+                setErrorMessage('')
+              }}
+              placeholder="Your full name"
+              className="auth-input w-full rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
+            />
           </div>
 
           <div>
             <label
               htmlFor="register-email"
-              className="mb-2 block text-sm font-medium text-slate-700"
+              className="auth-label mb-2 block text-sm font-medium text-slate-700"
             >
               University email
             </label>
-            <div className="relative">
-              <Mail
-                aria-hidden="true"
-                size={18}
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-              />
-              <input
-                id="register-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value)
-                  setErrorMessage('')
-                }}
-                placeholder="you@presidency.edu"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-11 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
-              />
-            </div>
+            <input
+              id="register-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(event) => {
+                setEmail(event.target.value)
+                setErrorMessage('')
+              }}
+              placeholder="e.g., student@pu.edu.bd"
+              className="auth-input w-full rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
+            />
           </div>
 
           <div>
             <label
               htmlFor="register-password"
-              className="mb-2 block text-sm font-medium text-slate-700"
+              className="auth-label mb-2 block text-sm font-medium text-slate-700"
             >
               Password
             </label>
             <div className="relative">
-              <LockKeyhole
-                aria-hidden="true"
-                size={18}
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-              />
               <input
                 id="register-password"
                 name="password"
@@ -209,19 +186,19 @@ function Register() {
                   setErrorMessage('')
                 }}
                 placeholder="At least 8 characters"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-11 pr-12 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+                className="auth-input w-full rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-3 pr-11 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
               />
               <button
                 type="button"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 aria-pressed={showPassword}
                 onClick={() => setShowPassword((visible) => !visible)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-slate-400 outline-none transition hover:text-slate-700 focus-visible:ring-2 focus-visible:ring-blue-500"
+                className="auth-icon-button absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-slate-400 outline-none transition hover:text-slate-700 focus-visible:ring-2 focus-visible:ring-blue-500"
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="auth-password-hint mt-2 text-xs text-slate-500">
               Use 8 to 128 characters.
             </p>
           </div>
@@ -229,7 +206,7 @@ function Register() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-800 px-4 py-3.5 text-sm font-semibold text-white shadow-sm shadow-blue-900/15 transition hover:bg-blue-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/25 disabled:cursor-not-allowed disabled:opacity-70"
+            className="auth-submit mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-800 px-4 py-3.5 text-sm font-semibold text-white shadow-sm shadow-blue-900/15 transition hover:bg-blue-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/25 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {isSubmitting ? (
               <>
@@ -238,7 +215,7 @@ function Register() {
               </>
             ) : (
               <>
-                Create account
+                Sign Up
                 <ArrowRight size={17} />
               </>
             )}
@@ -247,11 +224,11 @@ function Register() {
       )}
 
       {!isRegistered && (
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="auth-account-prompt mt-6 text-center text-sm text-slate-500">
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-semibold text-blue-800 outline-none hover:text-blue-950 focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="auth-link font-semibold text-blue-800 outline-none hover:text-blue-950 focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             Sign in
           </Link>

@@ -4,10 +4,505 @@
   box-sizing: border-box;
 }
 
+#root {
+  min-height: 100vh;
+}
+
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
+  background: #071426;
+}
+
+.app-theme {
+  --app-canvas: #091629;
+  --app-surface: #101f35;
+  --app-surface-raised: #172941;
+  --app-border: #293d59;
+  min-height: 100vh;
+  color: #e6edf7;
+  background: var(--app-canvas);
+  color-scheme: dark;
+}
+
+/* Preserve the existing Tailwind component classes while applying the shared dark palette. */
+.app-theme .bg-white {
+  background-color: var(--app-surface);
+}
+
+.app-theme .bg-white\/95 {
+  background-color: rgb(16 31 53 / 95%);
+}
+
+.app-theme .bg-slate-50 {
+  background-color: var(--app-canvas);
+}
+
+.app-theme .bg-slate-50\/80 {
+  background-color: rgb(23 41 65 / 82%);
+}
+
+.app-theme .bg-slate-100 {
+  background-color: #172941;
+}
+
+.app-theme .bg-slate-200 {
+  background-color: #243650;
+}
+
+.app-theme .border-slate-100,
+.app-theme .border-slate-200 {
+  border-color: var(--app-border);
+}
+
+.app-theme .border-slate-300 {
+  border-color: #3a506d;
+}
+
+.app-theme .divide-slate-100 > :not(:last-child) {
+  border-color: var(--app-border);
+}
+
+.app-theme .text-slate-950,
+.app-theme .text-slate-900 {
+  color: #f3f7fc;
+}
+
+.app-theme .text-slate-800 {
+  color: #e3ebf5;
+}
+
+.app-theme .text-slate-700 {
+  color: #d3deec;
+}
+
+.app-theme .text-slate-600 {
+  color: #bdcadd;
+}
+
+.app-theme .text-slate-500 {
+  color: #9fb0c5;
+}
+
+.app-theme .text-slate-400 {
+  color: #879ab2;
+}
+
+.app-theme .bg-blue-50 {
+  background-color: #102b4c;
+}
+
+.app-theme .bg-blue-100 {
+  background-color: #173a61;
+}
+
+.app-theme .border-blue-200 {
+  border-color: #31577f;
+}
+
+.app-theme .text-blue-950,
+.app-theme .text-blue-900 {
+  color: #dbeafe;
+}
+
+.app-theme .text-blue-800,
+.app-theme .text-blue-700 {
+  color: #9cc9ff;
+}
+
+.app-theme .bg-emerald-50 {
+  background-color: #0b342d;
+}
+
+.app-theme .border-emerald-200 {
+  border-color: #17634e;
+}
+
+.app-theme .text-emerald-800 {
+  color: #a7f3d0;
+}
+
+.app-theme .text-emerald-700,
+.app-theme .text-emerald-600 {
+  color: #6ee7b7;
+}
+
+.app-theme .bg-amber-50 {
+  background-color: #3a2a12;
+}
+
+.app-theme .border-amber-200 {
+  border-color: #71511c;
+}
+
+.app-theme .text-amber-900,
+.app-theme .text-amber-800 {
+  color: #fde68a;
+}
+
+.app-theme .text-amber-700 {
+  color: #fcd34d;
+}
+
+.app-theme .bg-red-50,
+.app-theme .bg-rose-50 {
+  background-color: #3b1720;
+}
+
+.app-theme .border-red-200,
+.app-theme .border-rose-200 {
+  border-color: #79313e;
+}
+
+.app-theme .text-red-800,
+.app-theme .text-rose-800 {
+  color: #fecdd3;
+}
+
+.app-theme .text-red-700,
+.app-theme .text-red-500,
+.app-theme .text-rose-700 {
+  color: #fda4af;
+}
+
+.app-theme .hover\:bg-slate-50:hover {
+  background-color: var(--app-surface-raised);
+}
+
+.app-theme .focus\:bg-white:focus {
+  background-color: var(--app-surface);
+}
+
+.app-theme .hover\:border-slate-300:hover {
+  border-color: #526984;
+}
+
+.app-theme :is(a, button):focus-visible:not([class*="focus-visible:ring"]) {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.auth-page {
+  background-color: #0b132b;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgb(37 99 235 / 25%) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgb(16 185 129 / 12%) 0%, transparent 45%),
+    radial-gradient(circle, rgb(148 163 184 / 12%) 1px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+.auth-layout-grid {
+  perspective: 1500px;
+  perspective-origin: 50% 45%;
+}
+
+.auth-calendar-logo {
+  transform: perspective(600px) rotateX(6deg) rotateY(-8deg);
+  box-shadow:
+    0 16px 24px rgb(3 14 36 / 40%),
+    inset 0 1px rgb(255 255 255 / 35%),
+    inset 0 -4px rgb(14 48 137 / 40%);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.auth-calendar-logo:hover {
+  transform: perspective(600px) rotateX(2deg) rotateY(-3deg) translateY(-2px);
+}
+
+.auth-illustration {
+  transform: perspective(1400px) rotateX(1.5deg) rotateY(-2deg);
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 12px 30px rgb(37 99 235 / 22%));
+  animation: auth-art-float 7s ease-in-out infinite;
+}
+
+.auth-scene-glow {
+  animation: auth-glow-pulse 5s ease-in-out infinite;
+}
+
+.auth-data-lights {
+  animation: auth-light-twinkle 3.8s ease-in-out infinite;
+}
+
+.auth-screen-art {
+  animation: auth-screen-breathe 6s ease-in-out infinite;
+}
+
+.auth-screen-scan {
+  animation: auth-scan-pulse 3.6s ease-in-out infinite;
+}
+
+.auth-lock-art,
+.auth-shield-art {
+  animation: auth-security-pulse 4.8s ease-in-out infinite;
+}
+
+.auth-shield-art {
+  animation-delay: -2.4s;
+}
+
+.auth-lit-windows-static {
+  filter: drop-shadow(0 0 5px rgb(253 230 138 / 80%));
+}
+
+.auth-lit-windows-pulse {
+  filter: drop-shadow(0 0 6px rgb(251 191 36 / 85%));
+  animation: auth-window-light 4.6s ease-in-out infinite;
+}
+
+.auth-project-card,
+.auth-security-note {
+  border-color: rgb(71 85 105 / 70%);
+  background: rgb(15 23 42 / 80%);
+  box-shadow:
+    0 18px 36px rgb(0 0 0 / 32%),
+    inset 0 1px rgb(255 255 255 / 9%),
+    inset 0 -2px rgb(0 0 0 / 18%);
+  transform: perspective(900px) rotateX(1.5deg) translateZ(8px);
+}
+
+.auth-card {
+  border-color: rgb(111 143 182 / 33%);
+  background: linear-gradient(145deg, rgb(29 44 66 / 96%), rgb(19 30 48 / 96%));
+  box-shadow:
+    0 0 32px 4px rgb(37 99 235 / 28%),
+    0 0 88px 10px rgb(14 165 233 / 17%),
+    0 0 138px rgb(37 99 235 / 10%),
+    0 34px 78px rgb(0 0 0 / 42%),
+    0 8px 20px rgb(2 10 25 / 38%),
+    inset 0 1px rgb(255 255 255 / 11%),
+    inset 1px 0 rgb(255 255 255 / 4%);
+  backdrop-filter: blur(24px);
+  transform: perspective(1500px) rotateY(-0.7deg) rotateX(0.35deg);
+  transform-style: preserve-3d;
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+.auth-input {
+  box-shadow:
+    inset 0 2px 7px rgb(0 0 0 / 32%),
+    0 1px rgb(255 255 255 / 3%);
+  transition: border-color 180ms ease, box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.auth-label {
+  color: #e2e8f0 !important;
+}
+
+.auth-input {
+  color: #fff !important;
+  border-color: #334155 !important;
+  background-color: rgb(15 23 42 / 70%) !important;
+}
+
+.auth-input::placeholder {
+  color: #64748b !important;
+}
+
+.auth-input:focus {
+  border-color: #3b82f6 !important;
+  background-color: rgb(15 23 42 / 70%) !important;
+  box-shadow:
+    0 0 0 2px rgb(59 130 246 / 30%),
+    inset 0 2px 7px rgb(0 0 0 / 28%);
+}
+
+.auth-icon-button {
+  color: #94a3b8 !important;
+}
+
+.auth-icon-button:hover {
+  color: #e2e8f0 !important;
+}
+
+.auth-submit {
+  border: 0;
+  background: linear-gradient(to right, #2563eb, #3b82f6) !important;
+  box-shadow:
+    0 4px 0 #1748ad,
+    0 12px 24px rgb(37 99 235 / 34%),
+    inset 0 1px rgb(255 255 255 / 24%);
+  transition: transform 160ms ease, box-shadow 160ms ease,
+    background 180ms ease;
+}
+
+.auth-submit:hover:not(:disabled) {
+  background: linear-gradient(to right, #3b82f6, #60a5fa) !important;
+  transform: translateY(-1px);
+  box-shadow:
+    0 5px 0 #1748ad,
+    0 16px 28px rgb(37 99 235 / 38%),
+    inset 0 1px rgb(255 255 255 / 30%);
+}
+
+.auth-submit:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 #1748ad,
+    0 6px 12px rgb(37 99 235 / 26%),
+    inset 0 1px rgb(255 255 255 / 20%);
+}
+
+@media (min-width: 1024px) {
+  .auth-card {
+    transform: perspective(1300px) rotateY(-1.2deg) rotateX(0.5deg);
+  }
+
+  .auth-card:hover {
+    transform: perspective(1300px) rotateY(-0.4deg) rotateX(0.2deg)
+      translateY(-2px);
+    box-shadow:
+      0 0 38px 6px rgb(37 99 235 / 36%),
+      0 0 102px 14px rgb(14 165 233 / 23%),
+      0 0 158px rgb(37 99 235 / 14%),
+      0 40px 86px rgb(0 0 0 / 46%),
+      0 10px 24px rgb(2 10 25 / 40%),
+      inset 0 1px rgb(255 255 255 / 12%),
+      inset 1px 0 rgb(255 255 255 / 4%);
+  }
+}
+
+@keyframes auth-window-light {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+
+  48%,
+  66% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 639px) {
+  .auth-illustration {
+    transform: perspective(1400px) rotateX(0.8deg) rotateY(-0.8deg);
+  }
+
+  .auth-project-card,
+  .auth-security-note {
+    transform: perspective(900px) rotateX(0.5deg) translateZ(4px);
+  }
+}
+
+.auth-account-prompt,
+.auth-password-hint {
+  color: #cbd5e1 !important;
+}
+
+.auth-link {
+  color: #60a5fa !important;
+}
+
+.auth-link:hover {
+  color: #93c5fd !important;
+}
+
+.auth-alert-error {
+  color: #fda4af !important;
+  border-color: rgb(244 63 94 / 40%) !important;
+  background: rgb(244 63 94 / 10%) !important;
+}
+
+.auth-alert-success {
+  border-color: rgb(16 185 129 / 30%) !important;
+  background: rgb(16 185 129 / 10%) !important;
+}
+
+@keyframes auth-art-float {
+  0%,
+  100% {
+    transform: perspective(1400px) rotateX(1.5deg) rotateY(-2deg)
+      translateY(0);
+  }
+
+  50% {
+    transform: perspective(1400px) rotateX(1.5deg) rotateY(-2deg)
+      translateY(-4px);
+  }
+}
+
+@keyframes auth-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.68;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes auth-light-twinkle {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes auth-screen-breathe {
+  0%,
+  100% {
+    opacity: 0.94;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes auth-scan-pulse {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes auth-security-pulse {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-illustration,
+  .auth-scene-glow,
+  .auth-data-lights,
+  .auth-screen-art,
+  .auth-screen-scan,
+  .auth-lock-art,
+  .auth-shield-art,
+  .auth-lit-windows-pulse {
+    animation: none;
+  }
+
+  .auth-calendar-logo,
+  .auth-card,
+  .auth-input,
+  .auth-submit {
+    transition: none;
+  }
+
+  .auth-calendar-logo:hover,
+  .auth-card:hover,
+  .auth-submit:hover:not(:disabled) {
+    transform: none;
+  }
 }

@@ -49,6 +49,7 @@ function ManageRooms() {
   const [expandedRoomId, setExpandedRoomId] = useState(null)
   const [updatingRoomId, setUpdatingRoomId] = useState(null)
   const updateInFlight = useRef(false)
+  const pageHeadingRef = useRef(null)
 
   useEffect(() => {
     let isCurrent = true
@@ -154,7 +155,11 @@ function ManageRooms() {
           <p className="text-sm font-medium text-blue-700">
             Administration
           </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+          <h2
+            ref={pageHeadingRef}
+            tabIndex={-1}
+            className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2 sm:text-3xl"
+          >
             Manage rooms
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
@@ -444,6 +449,7 @@ function ManageRooms() {
           room={formRoom}
           onCancel={() => setFormRoom(undefined)}
           onSuccess={handleRoomFormSuccess}
+          fallbackFocusRef={pageHeadingRef}
         />
       )}
     </section>

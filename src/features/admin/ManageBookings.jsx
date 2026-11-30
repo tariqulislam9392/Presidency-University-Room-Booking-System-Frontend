@@ -12,6 +12,7 @@ import {
   updateBookingStatus,
 } from '../bookings/bookingService.js'
 import AdminBookingCard from './AdminBookingCard.jsx'
+import useModalAccessibility from '../../hooks/useModalAccessibility.js'
 
 const statusOptions = [
   { value: 'all', label: 'All statuses' },
@@ -50,7 +51,7 @@ function getUpdateErrorMessage(error, status) {
 
 function ManageBookings() {
   const [bookings, setBookings] = useState([])
-  const [statusFilter, setStatusFilter] = useState('all')
+  const [statusFilter, setStatusFilter] = useState('pending')
   const [isLoading, setIsLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
   const [successMessage, setSuccessMessage] = useState('')
@@ -60,6 +61,8 @@ function ManageBookings() {
   const [updateError, setUpdateError] = useState('')
   const [updatingId, setUpdatingId] = useState(null)
   const updateInFlight = useRef(false)
+  const decisionDialogRef = useRef(null)
+  const pageHeadingRef = useRef(null)
 
   useEffect(() => {
     let isCurrent = true
@@ -146,6 +149,13 @@ function ManageBookings() {
     setUpdateError('')
   }
 
+  useModalAccessibility({
+    dialogRef: decisionDialogRef,
+    fallbackFocusRef: pageHeadingRef,
+    isOpen: Boolean(decision),
+    onDismiss: closeDecision,
+  })
+
   async function confirmDecision(event) {
     event.preventDefault()
 
@@ -172,6 +182,11 @@ function ManageBookings() {
           admin_note: normalizedNote || null,
         },
       )
+      setBookings((currentBookings) =>
+        currentBookings.map((booking) =>
+          booking.id === updatedBooking.id ? updatedBooking : booking,
+        ),
+      )
       const statusLabel =
         updatedBooking.status.charAt(0).toUpperCase() +
         updatedBooking.status.slice(1)
@@ -193,7 +208,11 @@ function ManageBookings() {
     <section>
       <header className="mb-6">
         <p className="text-sm font-medium text-blue-700">Administration</p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+        <h2
+          ref={pageHeadingRef}
+          tabIndex={-1}
+          className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2 sm:text-3xl"
+        >
           Manage bookings
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
@@ -222,8 +241,11 @@ function ManageBookings() {
               Booking requests
             </h3>
             <p className="mt-1 text-xs text-slate-500">
-              {bookings.length}{' '}
-              {bookings.length === 1 ? 'booking' : 'bookings'} returned
+              {isLoading && bookings.length === 0
+                ? 'Loading pending requests...'
+                : `${statusCounts.pending} pending ${
+                    statusCounts.pending === 1 ? 'booking' : 'bookings'
+                  }`}
             </p>
           </div>
           <label className="flex items-center gap-3 text-sm font-medium text-slate-600">
@@ -311,9 +333,11 @@ function ManageBookings() {
       {decision && (
         <div className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-950/50 p-0 sm:items-center sm:p-5">
           <section
+            ref={decisionDialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="booking-decision-title"
+            tabIndex={-1}
             className="w-full max-w-lg rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
           >
             <header className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-6">
@@ -323,6 +347,8 @@ function ManageBookings() {
                 </p>
                 <h3
                   id="booking-decision-title"
+                  data-dialog-initial-focus
+                  tabIndex={-1}
                   className="mt-1 text-lg font-semibold text-slate-950"
                 >
                   {decision.status === 'approved' ? 'Approve' : 'Reject'} booking

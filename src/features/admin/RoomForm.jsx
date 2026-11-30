@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { LoaderCircle, X } from 'lucide-react'
 import { createRoom, updateRoom } from '../rooms/roomService.js'
+import useModalAccessibility from '../../hooks/useModalAccessibility.js'
 
 const roomTypes = ['classroom', 'lab', 'seminar']
 
@@ -21,9 +22,10 @@ function getErrorMessage(error) {
   return error.message || 'The room could not be saved. Please try again.'
 }
 
-function RoomForm({ room, onCancel, onSuccess }) {
+function RoomForm({ room, onCancel, onSuccess, fallbackFocusRef }) {
   const isEditing = Boolean(room)
   const submitInFlight = useRef(false)
+  const dialogRef = useRef(null)
   const [name, setName] = useState(room?.name ?? '')
   const [roomNumber, setRoomNumber] = useState(room?.room_number ?? '')
   const [roomType, setRoomType] = useState(room?.room_type ?? '')
@@ -37,6 +39,17 @@ function RoomForm({ room, onCancel, onSuccess }) {
   )
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+
+  useModalAccessibility({
+    dialogRef,
+    fallbackFocusRef,
+    isOpen: true,
+    onDismiss: () => {
+      if (!submitInFlight.current) {
+        onCancel()
+      }
+    },
+  })
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -120,9 +133,11 @@ function RoomForm({ room, onCancel, onSuccess }) {
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-950/50 p-0 sm:items-center sm:p-5">
       <section
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="room-form-title"
+        tabIndex={-1}
         className="max-h-[95vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl"
       >
         <header className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-100 bg-white px-5 py-4 sm:px-6">
@@ -132,6 +147,8 @@ function RoomForm({ room, onCancel, onSuccess }) {
             </p>
             <h2
               id="room-form-title"
+              data-dialog-initial-focus
+              tabIndex={-1}
               className="mt-1 text-xl font-semibold text-slate-950"
             >
               {isEditing ? 'Edit room' : 'Create room'}
