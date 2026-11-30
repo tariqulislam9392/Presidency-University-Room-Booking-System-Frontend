@@ -21,6 +21,11 @@ export async function getRooms(filters = {}) {
   return response.data
 }
 
+export async function getAdminRooms() {
+  const response = await apiClient.get('/rooms/admin/all')
+  return response.data
+}
+
 export async function getRoomById(roomId) {
   const response = await apiClient.get(`/rooms/${roomId}`)
   return response.data

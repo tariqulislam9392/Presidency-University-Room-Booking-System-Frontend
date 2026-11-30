@@ -9,13 +9,16 @@ import {
   Search,
   UsersRound,
 } from 'lucide-react'
-import { getRooms, updateRoom } from '../rooms/roomService.js'
+import { getAdminRooms, updateRoom } from '../rooms/roomService.js'
 import RoomForm from './RoomForm.jsx'
 import RoomImageManager from './RoomImageManager.jsx'
 
 const emptyFilters = { room_type: '', min_capacity: '' }
 
-function getErrorMessage(error) {
+function getErrorMessage(
+  error,
+  fallback = 'The request could not be completed. Please try again.',
+) {
   const detail = error.response?.data?.detail
 
   if (typeof detail === 'string') {
@@ -29,7 +32,7 @@ function getErrorMessage(error) {
     }
   }
 
-  return error.message || 'Rooms could not be loaded. Please try again.'
+  return error.message || fallback
 }
 
 function formatRoomType(roomType) {
@@ -59,7 +62,7 @@ function ManageRooms() {
       setErrorMessage('')
 
       try {
-        const result = await getRooms(appliedFilters)
+        const result = await getAdminRooms()
         if (!Array.isArray(result)) {
           throw new Error('The rooms response was not a list.')
         }
@@ -68,7 +71,9 @@ function ManageRooms() {
         }
       } catch (error) {
         if (isCurrent) {
-          setErrorMessage(getErrorMessage(error))
+          setErrorMessage(
+            getErrorMessage(error, 'Rooms could not be loaded. Please try again.'),
+          )
         }
       } finally {
         if (isCurrent) {
@@ -82,24 +87,39 @@ function ManageRooms() {
     return () => {
       isCurrent = false
     }
-  }, [appliedFilters, reloadKey])
+  }, [reloadKey])
 
   const visibleRooms = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase()
-    if (!normalizedSearch) {
-      return rooms
-    }
+    const minCapacity =
+      appliedFilters.min_capacity === ''
+        ? null
+        : Number(appliedFilters.min_capacity)
 
     return rooms.filter(
       (room) =>
-        room.name.toLowerCase().includes(normalizedSearch) ||
-        room.room_number.toLowerCase().includes(normalizedSearch),
+        (!appliedFilters.room_type ||
+          room.room_type === appliedFilters.room_type) &&
+        (minCapacity === null || room.capacity >= minCapacity) &&
+        (!normalizedSearch ||
+          room.name.toLowerCase().includes(normalizedSearch) ||
+          room.room_number.toLowerCase().includes(normalizedSearch)),
     )
-  }, [rooms, search])
+  }, [appliedFilters, rooms, search])
 
   function applyFilters(event) {
     event.preventDefault()
     setSuccessMessage('')
+
+    if (filters.min_capacity !== '') {
+      const minCapacity = Number(filters.min_capacity)
+      if (!Number.isInteger(minCapacity) || minCapacity < 1) {
+        setErrorMessage('Minimum capacity must be a positive whole number.')
+        return
+      }
+    }
+
+    setErrorMessage('')
     setAppliedFilters({ ...filters })
   }
 
@@ -107,6 +127,7 @@ function ManageRooms() {
     setFilters({ ...emptyFilters })
     setAppliedFilters({ ...emptyFilters })
     setSearch('')
+    setErrorMessage('')
   }
 
   async function handleRoomFormSuccess(isEditing) {
@@ -136,11 +157,14 @@ function ManageRooms() {
 
     try {
       await updateRoom(room.id, { is_available: nextAvailability })
-      setSuccessMessage(`${room.name} marked ${action}.`)
+      setSuccessMessage(`${room.name} is now ${action}.`)
       setReloadKey((key) => key + 1)
     } catch (error) {
       setErrorMessage(
-        getErrorMessage(error) || 'Room availability could not be updated.',
+        getErrorMessage(
+          error,
+          'Room availability could not be updated. Please try again.',
+        ),
       )
     } finally {
       updateInFlight.current = false
@@ -181,9 +205,8 @@ function ManageRooms() {
         role="note"
         className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-5 text-amber-900"
       >
-        The public room listing returns available rooms only. Rooms marked
-        unavailable are excluded by the backend and cannot be reached from this
-        list.
+        This admin list includes available and unavailable rooms. Only available
+        rooms appear in the public room listing.
       </div>
 
       {successMessage && (
@@ -302,9 +325,7 @@ function ManageRooms() {
           </button>
         </div>
         <p className="mt-3 text-xs text-slate-500">
-          Type and capacity filters use the documented GET /rooms/ query
-          parameters. Name and room-number search is applied to the returned
-          list.
+          Filters and search are applied to all rooms in this admin list.
         </p>
       </form>
 
@@ -340,8 +361,14 @@ function ManageRooms() {
                   ) : (
                     <Building2 size={30} className="text-slate-400" />
                   )}
-                  <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-emerald-700">
-                    Available
+                  <span
+                    className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold ${
+                      room.is_available
+                        ? 'bg-white/95 text-emerald-700'
+                        : 'bg-slate-900/80 text-white'
+                    }`}
+                  >
+                    {room.is_available ? 'Available' : 'Unavailable'}
                   </span>
                 </div>
 
@@ -399,7 +426,12 @@ function ManageRooms() {
                     type="button"
                     onClick={() => handleAvailabilityChange(room)}
                     disabled={updatingRoomId !== null}
-                    className="rounded-lg border border-amber-200 px-3 py-2 text-xs font-semibold text-amber-800 transition hover:bg-amber-50 disabled:cursor-not-allowed disabled:opacity-60"
+                    aria-label={`${room.is_available ? 'Disable' : 'Enable'} ${room.name}`}
+                    className={`rounded-lg border px-3 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                      room.is_available
+                        ? 'border-amber-200 text-amber-800 hover:bg-amber-50'
+                        : 'border-emerald-200 text-emerald-800 hover:bg-emerald-50'
+                    }`}
                   >
                     {updatingRoomId === room.id ? (
                       <span className="inline-flex items-center gap-1.5">
@@ -407,7 +439,7 @@ function ManageRooms() {
                         Updating...
                       </span>
                     ) : (
-                      'Mark unavailable'
+                      room.is_available ? 'Disable' : 'Enable'
                     )}
                   </button>
                 </div>
@@ -426,7 +458,7 @@ function ManageRooms() {
         <div className="rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center">
           <Building2 size={29} className="mx-auto text-slate-400" />
           <h3 className="mt-3 text-base font-semibold text-slate-900">
-            {rooms.length === 0 ? 'No available rooms' : 'No matching rooms'}
+            {rooms.length === 0 ? 'No rooms yet' : 'No matching rooms'}
           </h3>
           <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-slate-500">
             {rooms.length === 0
